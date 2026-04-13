@@ -1,0 +1,80 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-gov-cream text-gov-text antialiased;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+}
+
+@layer components {
+  .sidebar-link {
+    @apply flex items-center gap-3 px-4 py-2.5 text-sm font-medium transition-colors border-l-2;
+  }
+  .sidebar-link-active {
+    @apply bg-white/10 text-white border-l-gov-gold;
+  }
+  .sidebar-link-inactive {
+    @apply text-white/60 hover:text-white hover:bg-white/5 border-l-transparent;
+  }
+  .stat-card {
+    @apply bg-white rounded-lg p-5 border border-gov-border shadow-sm;
+  }
+  .chat-bubble-bot {
+    @apply bg-gov-pale text-gov-text rounded-lg rounded-bl-none px-4 py-3 border border-gov-border;
+  }
+  .chat-bubble-user {
+    @apply bg-gov-blue text-white rounded-lg rounded-br-none px-4 py-3;
+  }
+  .gov-badge {
+    @apply text-[10px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded border;
+  }
+  .gov-btn-primary {
+    @apply px-4 py-2 bg-gov-blue text-white text-xs font-semibold rounded hover:bg-gov-navy transition-colors;
+  }
+  .gov-btn-secondary {
+    @apply px-4 py-2 bg-white border border-gov-border text-gov-text text-xs font-semibold rounded hover:bg-gray-50 transition-colors;
+  }
+  .gov-btn-danger {
+    @apply px-4 py-2 bg-red-700 text-white text-xs font-semibold rounded hover:bg-red-800 transition-colors;
+  }
+  .gov-section-title {
+    @apply text-xs font-bold uppercase tracking-wider text-gov-muted;
+  }
+}
+
+.chat-scroll::-webkit-scrollbar {
+  width: 5px;
+}
+.chat-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.chat-scroll::-webkit-scrollbar-thumb {
+  background: #d1d5db;
+  border-radius: 3px;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-in {
+  animation: fadeIn 0.2s ease-out;
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-slide-up {
+  animation: slideUp 0.3s ease-out;
+}
+
+@keyframes progressBar {
+  from { width: 0%; }
+}
+.animate-progress {
+  animation: progressBar 1s ease-out;
+}
